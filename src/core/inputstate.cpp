@@ -1,4 +1,4 @@
-#include <core/input.hpp>
+#include "input.hpp"
 
 namespace core{
     void InputState::begin_frame() {
@@ -29,7 +29,7 @@ namespace core{
     bool InputState::is_key_down(int key) const {
         try {
             return this->keyState.at(key).held;
-        }catch (std::out_of_range &e){
+        }catch (std::out_of_range){
             return false;
         }
 
@@ -38,7 +38,7 @@ namespace core{
     bool InputState::was_key_pressed(int key) const {
         try {
             return this->keyState.at(key).was_pressed;
-        }catch (std::out_of_range &e){
+        }catch (std::out_of_range){
             return false;
         }
     }
@@ -46,7 +46,7 @@ namespace core{
     bool InputState::was_key_released(int key) const {
         try {
             return this->keyState.at(key).was_released;
-        }catch (std::out_of_range &e){
+        }catch (std::out_of_range){
             return false;
         }
     }

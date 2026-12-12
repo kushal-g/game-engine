@@ -1,11 +1,11 @@
-//
-// Created by Kushal Garg on 12/8/26.
-//
-
-#include "core/runtime.hpp"
+#include "runtime.hpp"
 #include <cmath>
 #include <iostream>
 #include <utility>
+
+#include "../renderer/Window.hpp"
+#include "../settings/GameLoop.hpp"
+#include "../settings/Window.hpp"
 
 #define TOL 1e-9
 #define NEAR(a,b) std::abs(a-b) <= TOL
@@ -65,22 +65,21 @@ namespace core {
         this->update_cb = std::move(callback);
     }
 
-    void Runtime::set_fixed_step(double seconds, std::size_t max_updates_per_tick) {
+    void Runtime::set_fixed_step(double seconds, std::size_t max_updates) {
 
         if (running()) {
             throw std::invalid_argument("Cannot set time steps when engine is running");
         }
 
-        if (seconds <= 0 || max_updates_per_tick <= 0 || !std::isfinite(seconds)) {
+        if (seconds <= 0 || max_updates <= 0 || !std::isfinite(seconds)) {
             throw std::invalid_argument("seconds and max_updates_per_tick should be positive");
         }
 
         this->physics_time_step_seconds = seconds;
-        this->max_updates_per_tick = max_updates_per_tick;
+        this->max_updates_per_tick = max_updates;
     }
 
     void Runtime::set_fixed_update_callback(std::function<void(double)> callback) {
         this->physics_update_cb = std::move(callback);
     }
-
 } // core

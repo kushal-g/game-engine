@@ -1,22 +1,32 @@
 cmake_minimum_required(VERSION 4.4)
 project(Game_Engine)
 
-file(GLOB_RECURSE ENGINE_SOURCES CONFIGURE_DEPENDS
+file(GLOB_RECURSE CPP_ENGINE_SOURCES CONFIGURE_DEPENDS
         "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
+)
+file(GLOB_RECURSE HPP_ENGINE_SOURCES CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp"
 )
 
 include(GNUInstallDirs)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_library(engine STATIC ${ENGINE_SOURCES}
-        src/core/input.hpp
-        src/inputstate.cpp
-        src/core/events.hpp
-        src/eventqueue.cpp
-        src/core/runtime.hpp)
+#Make engine libraries
+add_library(engine STATIC
+        ${CPP_ENGINE_SOURCES}
+        ${HPP_ENGINE_SOURCES}
+)
 target_include_directories(engine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
-#
-#add_executable(Game_Engine main.cpp
-#        src/runtime.cpp
-#        src/core/runtime.hpp)
+
+#Link external libraries
+#GLFW
+find_package(OpenGL REQUIRED)
+target_link_libraries(engine PUBLIC OpenGL::GL)
+
+find_package(glfw3 CONFIG REQUIRED)
+target_link_libraries(engine PUBLIC glfw)
+
+#Make executable
+add_executable(game main.cpp)
+target_link_libraries(game PUBLIC engine)

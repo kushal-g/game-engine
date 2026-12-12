@@ -7,6 +7,7 @@
 #include <functional>
 
 namespace core {
+
     class Runtime {
         bool is_running;
         std::function<void(double)> update_cb = [](double s){};
@@ -15,22 +16,25 @@ namespace core {
         size_t max_updates_per_tick;
         std::function<void(double)> physics_update_cb = [](double s){};
 
-
     public:
-        bool start();
-        bool stop();
-        bool running() const;
+        double time_inside_tick = 0;
+
+        Runtime();
 
         //render
         void set_update_callback(std::function<void(double)> callback);
-        void tick(double elapsed_seconds);
 
         //physics
         void set_fixed_step(double seconds, std::size_t max_updates_per_tick);
         void set_fixed_update_callback(std::function<void(double)> callback);
 
+        //game execution controls
+        void run();
+        bool start();
+        bool stop();
+        bool running() const;
+        void tick(double elapsed_seconds);
 
-        Runtime();
     };
 } // core
 

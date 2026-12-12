@@ -1,5 +1,5 @@
-#include <core/events.hpp>
 #include <utility>
+#include "events.hpp"
 
 namespace core {
     SubscriberID EventQueue::subscribe(EventType type, std::function<void(const Event &)> callback) {
