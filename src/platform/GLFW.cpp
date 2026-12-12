@@ -49,10 +49,17 @@ namespace platform {
     }
 
     void GLFW::draw(GLFWwindow *window) {
+        GLFW::clearScreen();
         glfwSwapBuffers(window);
-    }
-
-    void GLFW::pollEvents() {
         glfwPollEvents();
     }
+
+    void GLFW::setClearColor(float r, float g, float b, float a) {
+        glClearColor(r, g, b, a);
+    }
+
+    void GLFW::clearScreen() {
+        glClear(GL_COLOR_BUFFER_BIT);
+    }
+
 } // platform

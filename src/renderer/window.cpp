@@ -14,6 +14,7 @@ namespace renderer {
         GLFW::init();
         this->glfwWindow = GLFW::createWindow(width, height, title);
         GLFW::makeContextCurrent(this->glfwWindow.get());
+        GLFW::setClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     }
 
     bool Window::isClosed() const {

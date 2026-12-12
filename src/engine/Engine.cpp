@@ -34,7 +34,6 @@ namespace engine {
 
         //initialisex
         while (runtime.running() && !window->isClosed()) {
-            platform::GLFW::pollEvents();
             auto end = std::chrono::steady_clock::now();
             double deltaTime =std::chrono::duration<double>(end - start).count();
             start = end;

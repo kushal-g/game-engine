@@ -32,7 +32,9 @@ namespace platform {
         static void setViewPort(int width, int height);
         static void terminate();
         static void draw(GLFWwindow *window);
-        static void pollEvents();
+        static void setClearColor(float r, float g, float b, float a);
+        static void clearScreen();
+
     };
 } // platform
 
